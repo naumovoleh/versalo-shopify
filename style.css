@@ -160,7 +160,9 @@ input::placeholder{color:#71716e}
 .estimate .btn{font-size:16px;padding:0 14px;gap:10px}
 .estimate small{color:#e8e2dd;margin:13px 0 5px}
 .method{font-size:14px}
-.evidence{padding:60px 0}
+.evidence{padding:60px 0 0}
+.evidence .languages{border:0;padding-top:36px}
+#calculator{padding-bottom:52px}
 .evidence h2{font-size:32px;letter-spacing:-1.3px}
 .facts{display:grid;gap:16px;margin-top:22px}
 .facts>div{display:flex;flex-direction:column;padding:24px;background:#f7f3ed;border-radius:18px}
