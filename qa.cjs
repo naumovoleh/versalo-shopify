@@ -29,8 +29,8 @@ const canonical = 'https://naumovoleh.github.io/versalo-shopify/';
       assert.equal(await page.getAttribute('link[rel=canonical]','href'),canonical);
       assert.equal(await page.getAttribute('meta[property="og:image"]','content'),canonical+'og.png');
       assert(await page.evaluate(()=>[...document.images].every(i=>i.alt!==undefined && i.naturalWidth>0)));
-      assert(await page.evaluate(()=>[...document.links].every(a=>document.getElementById(a.hash.slice(1)))));
-      assert(await page.evaluate(()=>[...document.querySelectorAll('input')].every(i=>i.labels.length && document.getElementById(i.getAttribute('aria-describedby')))));
+      assert(await page.evaluate(()=>[...document.links].every(a=>a.protocol==='https:' && a.target==='_blank' || document.getElementById(a.hash.slice(1)))));
+      assert(await page.evaluate(()=>[...document.querySelectorAll('form input')].every(i=>i.labels.length && document.getElementById(i.getAttribute('aria-describedby')))));
       if(process.env.CAPTURE) await page.screenshot({path:'../work/screen-'+width+'.png',fullPage:true});
       await page.keyboard.press('Tab');
       assert(await page.locator('.skip:focus-visible').count());
@@ -45,6 +45,22 @@ const canonical = 'https://naumovoleh.github.io/versalo-shopify/';
         assert.equal(await page.locator('.switch [aria-pressed=true]').count(),1);
         await fit();
       }
+      assert.equal(await page.textContent('#monthly'),'+$2,763');
+      assert.equal(await page.textContent('#annual'),'$33,150 per year');
+      await page.fill('#sessions','10000');
+      await page.fill('#share','50');
+      await page.fill('#conversion','2');
+      await page.fill('#order','100');
+      assert.equal(await page.textContent('#monthly'),'+$1,300');
+      await page.locator('input[type=range]').first().press('Home');
+      assert.equal(await page.textContent('#monthly'),'+$0');
+      await page.fill('#share','101');
+      assert.equal(await page.textContent('#monthly'),'—');
+      await page.click('#reset');
+      assert.equal(await page.textContent('#monthly'),'+$2,763');
+      assert.deepEqual(await leads(),[]);
+      await page.click('#calculator .btn');
+      assert(await page.evaluate(()=>window.dataLayer.some(x=>x.event==='calculator_cta_click')));
       await page.click('.context');
       await page.keyboard.press('Tab');
       assert(await page.locator('#name:focus').count());
@@ -82,3 +98,4 @@ const canonical = 'https://naumovoleh.github.io/versalo-shopify/';
     }
   } finally { await browser.close(); }
 })().catch(error=>{console.error(error);process.exitCode=1});
+

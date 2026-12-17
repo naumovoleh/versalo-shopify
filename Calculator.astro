@@ -1,0 +1,48 @@
+<section id="calculator" class="wrap" aria-labelledby="calc-title">
+  <h2 id="calc-title">What could translation <em>add to your sales?</em></h2>
+  <p>Try your store’s numbers. The estimate applies only to visits from shoppers who prefer another language.</p>
+  <div class="estimator">
+    <div class="inputs">
+    <div class="metric">
+      <label for="sessions">Monthly visits</label>
+      <div><input type="number" required min="0" max="1000000" step="1" value="50000" id="sessions" inputmode="numeric" /></div>
+      <input type="range" min="0" max="1000000" step="1" value="50000" aria-label="Monthly visits slider" />
+    </div>
+    <div class="metric">
+      <label for="share">Prefer another language</label>
+      <div><input type="number" required min="0" max="100" step="0.1" value="20" id="share" inputmode="decimal" />%</div>
+      <input type="range" min="0" max="100" step="0.1" value="20" aria-label="Visits in another language slider" />
+    </div>
+    <div class="metric">
+      <label for="conversion">Conversion rate for this group</label>
+      <div><input type="number" required min="0" max="20" step="0.01" value="2.5" id="conversion" inputmode="decimal" />%</div>
+      <input type="range" min="0" max="20" step="0.01" value="2.5" aria-label="Conversion rate for those visits slider" />
+    </div>
+    <div class="metric">
+      <label for="order">Average order value</label>
+      <div>$<input type="number" required min="0" max="5000" step="0.01" value="85" id="order" inputmode="decimal" /></div>
+      <input type="range" min="0" max="5000" step="0.01" value="85" aria-label="Average order value slider" />
+    </div>
+      <button id="reset" type="button">Reset example</button>
+    </div>
+    <div class="estimate">
+      <h3>Potential extra revenue per month</h3>
+      <div aria-live="polite" aria-atomic="true">
+        <strong id="monthly">+$2,763</strong>
+        <p id="annual">$33,150 per year</p>
+        <div id="orders">About 33 extra orders per month</div>
+      </div>
+      <a class="btn primary" href="#signup">Translate my store <span>→</span></a>
+      <small>Starter · $19/month</small>
+    </div>
+  </div>
+  <p class="method">Based on <a href="https://www.shopify.com/enterprise/blog/higher-conversion-rate" target="_blank" rel="noopener">Shopify’s 13% relative conversion lift</a>. For example, 2.5% becomes 2.825%. Estimates assume steady traffic and order value, before costs. Actual results vary.</p>
+</section>
+<section class="wrap evidence" aria-labelledby="research">
+  <h2 id="research">Why language matters</h2>
+  <div class="facts">
+    <div><strong>73M</strong><p>US residents aged 5 and older spoke a language other than English at home in 2024.</p><a href="https://www.migrationpolicy.org/sites/default/files/publications/FRS-PRINT-2026-FINAL.pdf#page=7" target="_blank" rel="noopener">Migration Policy Institute ↗</a></div>
+    <div><strong>+13%</strong><p>Shopify observed a relative lift in conversion when shoppers saw a store in their own language.</p><a href="https://www.shopify.com/enterprise/blog/higher-conversion-rate" target="_blank" rel="noopener">Shopify ↗</a></div>
+    <div><strong>+17.5%</strong><p>Researchers estimated this increase in items sold on eBay from the US to Latin America after improving Spanish translation.</p><a href="https://ide.mit.edu/wp-content/uploads/2018/08/Machine_Translation_NBER.pdf#page=11" target="_blank" rel="noopener">MIT research ↗</a></div>
+  </div>
+</section>

@@ -1,4 +1,5 @@
 ---
+import Calculator from './Calculator.astro';
 import Preview from './Preview.astro';
 import Benefits from './Benefits.astro';
 import Signup from './Signup.astro';
@@ -24,7 +25,7 @@ import script from './app.js?raw';
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
 <a class="logo" href="#top"><img src="./v.svg" width="36" height="36" alt=""/>Versalo</a>
-<nav><a href="#demo">Live demo</a><a href="#benefits">Benefits</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<nav><a href="#demo">Live demo</a><a href="#calculator">Calculator</a><a href="#benefits">Benefits</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
 <a class="btn dark" href="#signup">Get started <span>↗</span></a>
 </header>
 <main id="main">
@@ -39,6 +40,7 @@ import script from './app.js?raw';
 </section>
 <Preview />
 </div>
+<Calculator />
 <section class="wrap languages" aria-label="Supported languages">
   <strong>Speak your customers’ language</strong>
   <div>English · Français · Deutsch · Español · Italiano · Português · 日本語 · 한국어 · <b>+22 more</b></div>
@@ -56,3 +58,4 @@ import script from './app.js?raw';
 <footer class="wrap"><a class="logo" href="#top"><img src="./v.svg" width="30" height="30" alt=""/>Versalo</a><a href="#signup">Get started →</a></footer>
 <script is:inline set:html={script}></script>
 </body></html>
+

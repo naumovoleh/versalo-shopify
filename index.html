@@ -149,13 +149,51 @@ input::placeholder{color:#71716e}
 }
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
 @media(max-width:370px){form button.btn{font-size:15px;padding:0 9px;gap:10px}.actions{gap:7px}.actions .primary{padding:0 10px;font-size:14px}.actions .try{font-size:13px}}
+
+/* Revenue calculator */
+#calculator{border-top:1px solid var(--line);padding:52px 0 0}
+#calculator h2{font-size:clamp(34px,4.1vw,54px)}
+#calculator>p{max-width:780px;margin-top:14px}
+.estimator{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--line);border-radius:26px;background:white;padding:9px;margin-top:30px}
+.inputs,.estimate{padding:clamp(15px,3vw,42px)}
+.metric{display:grid;grid-template-columns:1fr auto;gap:3px 9px;align-items:center;margin-bottom:9px}
+.metric label{margin:0;line-height:1.3}
+.metric>div{display:flex;gap:2px;align-items:center;padding:0 8px;background:#faf9f6;border:1px solid #d6d2cb;border-radius:10px}
+.metric input[type=number]{width:78px;text-align:right;font-weight:600;background:none;border:0;padding:9px 0;appearance:textfield}
+.metric input::-webkit-inner-spin-button{appearance:none}
+.metric input[type=range]{grid-column:1/-1;margin:0;accent-color:#ce3908;cursor:pointer;padding:0;height:30px}
+.metric>div:has(:invalid){border-color:#ad2500}
+#reset,.method a,.facts a{background:none;padding:0;border:0;text-decoration:underline;text-underline-offset:3px;font-size:14px;color:#933508}
+#reset{padding-block:8px}
+.estimate{background:radial-gradient(ellipse at top right,#503224,transparent 62%),#201f1c;color:white;border-radius:20px;display:flex;flex-direction:column;justify-content:center}
+.estimate h3{font-size:17px;font-weight:normal;letter-spacing:0;line-height:1.45;margin:0}
+#monthly{display:block;color:#ff9763;letter-spacing:-.06em;font-size:clamp(36px,5vw,72px);margin:14px 0 6px;overflow-wrap:anywhere}
+#annual{color:white;font-size:21px;font-weight:600;overflow-wrap:anywhere}
+#orders{color:#e1dbd6;margin:8px 0 24px;font-size:15px;line-height:1.4}
+.estimate .btn{font-size:16px;padding:0 14px;gap:10px}
+.estimate small{color:#e8e2dd;margin:13px 0 5px}
+.method{font-size:14px}
+.evidence{padding:60px 0}
+.evidence h2{font-size:32px;letter-spacing:-1.3px}
+.facts{display:grid;gap:16px;margin-top:22px}
+.facts>div{display:flex;flex-direction:column;padding:24px;background:#f7f3ed;border-radius:18px}
+.facts strong{font-size:40px;letter-spacing:-2px}
+.facts p{margin:10px 0 20px;flex:1}
+body:has(#calculator.in-view) .sticky{display:none}
+@media(min-width:781px){
+ .estimator{grid-template-columns:1fr 1fr}
+ .facts{grid-template-columns:repeat(3,1fr)}
+ .metric label{font-size:16px}
+}
+@media(min-width:781px) and (max-width:960px){nav{gap:16px}}
+@media(max-width:370px){.metric label{font-size:13px}.estimate .btn{font-size:14px}}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
 <a class="logo" href="#top"><img src="./v.svg" width="36" height="36" alt=""/>Versalo</a>
-<nav><a href="#demo">Live demo</a><a href="#benefits">Benefits</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<nav><a href="#demo">Live demo</a><a href="#calculator">Calculator</a><a href="#benefits">Benefits</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
 <a class="btn dark" href="#signup">Get started <span>↗</span></a>
 </header>
 <main id="main">
@@ -182,6 +220,55 @@ input::placeholder{color:#71716e}
 </section>
 
 </div>
+<section id="calculator" class="wrap" aria-labelledby="calc-title">
+  <h2 id="calc-title">What could translation <em>add to your sales?</em></h2>
+  <p>Try your store’s numbers. The estimate applies only to visits from shoppers who prefer another language.</p>
+  <div class="estimator">
+    <div class="inputs">
+    <div class="metric">
+      <label for="sessions">Monthly visits</label>
+      <div><input type="number" required min="0" max="1000000" step="1" value="50000" id="sessions" inputmode="numeric" /></div>
+      <input type="range" min="0" max="1000000" step="1" value="50000" aria-label="Monthly visits slider" />
+    </div>
+    <div class="metric">
+      <label for="share">Prefer another language</label>
+      <div><input type="number" required min="0" max="100" step="0.1" value="20" id="share" inputmode="decimal" />%</div>
+      <input type="range" min="0" max="100" step="0.1" value="20" aria-label="Visits in another language slider" />
+    </div>
+    <div class="metric">
+      <label for="conversion">Conversion rate for this group</label>
+      <div><input type="number" required min="0" max="20" step="0.01" value="2.5" id="conversion" inputmode="decimal" />%</div>
+      <input type="range" min="0" max="20" step="0.01" value="2.5" aria-label="Conversion rate for those visits slider" />
+    </div>
+    <div class="metric">
+      <label for="order">Average order value</label>
+      <div>$<input type="number" required min="0" max="5000" step="0.01" value="85" id="order" inputmode="decimal" /></div>
+      <input type="range" min="0" max="5000" step="0.01" value="85" aria-label="Average order value slider" />
+    </div>
+      <button id="reset" type="button">Reset example</button>
+    </div>
+    <div class="estimate">
+      <h3>Potential extra revenue per month</h3>
+      <div aria-live="polite" aria-atomic="true">
+        <strong id="monthly">+$2,763</strong>
+        <p id="annual">$33,150 per year</p>
+        <div id="orders">About 33 extra orders per month</div>
+      </div>
+      <a class="btn primary" href="#signup">Translate my store <span>→</span></a>
+      <small>Starter · $19/month</small>
+    </div>
+  </div>
+  <p class="method">Based on <a href="https://www.shopify.com/enterprise/blog/higher-conversion-rate" target="_blank" rel="noopener">Shopify’s 13% relative conversion lift</a>. For example, 2.5% becomes 2.825%. Estimates assume steady traffic and order value, before costs. Actual results vary.</p>
+</section>
+<section class="wrap evidence" aria-labelledby="research">
+  <h2 id="research">Why language matters</h2>
+  <div class="facts">
+    <div><strong>73M</strong><p>US residents aged 5 and older spoke a language other than English at home in 2024.</p><a href="https://www.migrationpolicy.org/sites/default/files/publications/FRS-PRINT-2026-FINAL.pdf#page=7" target="_blank" rel="noopener">Migration Policy Institute ↗</a></div>
+    <div><strong>+13%</strong><p>Shopify observed a relative lift in conversion when shoppers saw a store in their own language.</p><a href="https://www.shopify.com/enterprise/blog/higher-conversion-rate" target="_blank" rel="noopener">Shopify ↗</a></div>
+    <div><strong>+17.5%</strong><p>Researchers estimated this increase in items sold on eBay from the US to Latin America after improving Spanish translation.</p><a href="https://ide.mit.edu/wp-content/uploads/2018/08/Machine_Translation_NBER.pdf#page=11" target="_blank" rel="noopener">MIT research ↗</a></div>
+  </div>
+</section>
+
 <section class="wrap languages" aria-label="Supported languages">
   <strong>Speak your customers’ language</strong>
   <div>English · Français · Deutsch · Español · Italiano · Português · 日本語 · 한국어 · <b>+22 more</b></div>
@@ -282,7 +369,7 @@ form.onsubmit = event => {
 form.addEventListener('input', () => track('form_start', {plan:'starter'}), {once:true});
 document.querySelectorAll('a[href="#signup"]').forEach(link => {
   link.addEventListener('click', () => {
-    const parent = link.closest('header, footer, #demo, .hero');
+    const parent = link.closest('header, footer, #demo, .hero, #calculator');
     track('cta_click', {placement:parent?.classList.contains('hero') ? 'hero' : parent?.id || parent?.tagName.toLowerCase() || 'sticky'});
   });
 });
@@ -308,5 +395,62 @@ if ('IntersectionObserver' in window) {
   observer.observe(pricing);
 }
 form.addEventListener('submit', syncSticky);
+
+// Revenue model. Only the affected segment receives the relative lift.
+const calc = byId('calculator');
+const metrics = [...calc.querySelectorAll('.metric')];
+const usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const changed = new Set();
+function updateEstimate() {
+  const invalid = metrics.map(row => row.querySelector('input')).find(input => !input.validity.valid);
+  if (invalid) {
+    byId('monthly').textContent = '—';
+    byId('annual').textContent = invalid.labels[0].textContent;
+    byId('orders').textContent = invalid.validationMessage;
+    return;
+  }
+  const [visits,share,rate,aov] = metrics.map(row => row.querySelector('input').valueAsNumber);
+  const orders = visits * (share / 100) * (rate / 100) * 0.13;
+  const revenue = orders * aov;
+  byId('monthly').textContent = '+' + usd.format(revenue);
+  byId('annual').textContent = usd.format(revenue * 12) + ' per year';
+  byId('orders').textContent = 'About ' + Math.round(orders).toLocaleString('en-US') + ' extra orders per month';
+}
+for (const row of metrics) {
+  const [number,slider] = row.querySelectorAll('input');
+  row.addEventListener('input', e => {
+    if (!changed.size) track('calculator_start',{});
+    if (!changed.has(number.id) && changed.size === 1) track('calculator_engaged',{});
+    changed.add(number.id);
+    if (e.target === slider) number.value = slider.value;
+    if (number.validity.valid) slider.value = number.value;
+    number.setAttribute('aria-invalid',String(!number.validity.valid));
+    updateEstimate();
+  });
+  row.addEventListener('change', () => track('calculator_change',{field:number.id}));
+}
+byId('reset').onclick = () => {
+  calc.querySelectorAll('input').forEach(input => {
+    input.value = input.defaultValue;
+    input.removeAttribute('aria-invalid');
+  });
+  updateEstimate();
+};
+calc.querySelector('.btn').onclick = () => track('calculator_cta_click',{});
+document.querySelectorAll('a[target="_blank"]').forEach(link => {
+  link.onclick = () => track('research_source_click',{source:link.hostname});
+});
+if ('IntersectionObserver' in window) {
+  const visibility = new IntersectionObserver(([entry]) => {
+    calc.classList.toggle('in-view',entry.isIntersecting);
+    if(entry.isIntersecting && !calc.dataset.viewed) {
+      calc.dataset.viewed = 'true';
+      track('calculator_view',{});
+    }
+  });
+  visibility.observe(calc);
+}
+updateEstimate();
 </script>
 </body></html>
+
