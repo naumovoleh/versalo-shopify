@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320">
+<defs>
+<linearGradient id="body"><stop stop-color="#9f2102"/><stop offset=".045" stop-color="#f34e0a"/><stop offset=".15" stop-color="#ff8231"/><stop offset=".26" stop-color="#ffb67c"/><stop offset=".32" stop-color="#ff8635"/><stop offset=".6" stop-color="#fa4803"/><stop offset=".82" stop-color="#ce2700"/><stop offset=".96" stop-color="#8f1901"/><stop offset="1" stop-color="#e94108"/></linearGradient>
+<radialGradient id="top" cx=".32" cy=".19" r=".78"><stop stop-color="#ffb875"/><stop offset=".24" stop-color="#ff8934"/><stop offset=".62" stop-color="#ff5a09"/><stop offset=".9" stop-color="#e63500"/><stop offset="1" stop-color="#b32000"/></radialGradient>
+<radialGradient id="shine"><stop stop-color="#fff9dd" stop-opacity=".87"/><stop offset="1" stop-color="#ffcf90" stop-opacity="0"/></radialGradient>
+<radialGradient id="light"><stop stop-color="#fffce1"/><stop offset=".72" stop-color="#ffdf89"/><stop offset="1" stop-color="#ff7020"/></radialGradient>
+<linearGradient id="shade" x2="0" y2="1"><stop stop-color="#5c1200"/><stop offset=".39" stop-color="#ff6800" stop-opacity=".08"/><stop offset=".94" stop-color="#811200" stop-opacity=".1"/><stop offset="1" stop-color="#561000"/></linearGradient>
+<filter id="blur" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="8"/></filter>
+<path id="base" d="M210 145 Q213 201 185 265 C172 300 328 300 315 265 Q287 201 290 145Z"/>
+</defs>
+<ellipse cx="292" cy="279" rx="117" ry="11" fill="#79452a" opacity=".28" filter="url(#blur)"/>
+<ellipse cx="250" cy="278" rx="62" ry="13" fill="#431300" opacity=".75" filter="url(#blur)"/>
+<path d="M111 151C111 -20 389 -20 389 151C389 186 111 186 111 151" fill="url(#top)"/>
+<ellipse cx="193" cy="63" rx="53" ry="21" transform="rotate(-31 193 63)" fill="url(#shine)"/>
+<path d="M130 110Q147 63 201 40Q147 68 130 110" fill="#ffebbe"/>
+<ellipse cx="250" cy="151" rx="138" ry="24" fill="url(#light)" stroke="#f94e04" stroke-width="3"/>
+<use href="#base" fill="url(#body)"/><use href="#base" fill="url(#shade)"/>
+<path d="M212 161Q251 163 288 161" fill="none" stroke="#791801" opacity=".44"/>
+<path d="M322 151V210" stroke="#8c5d31" stroke-dasharray="2 1" stroke-width="2"/><circle cx="322" cy="214" r="5" fill="url(#body)"/>
+</svg>

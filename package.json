@@ -1,0 +1,13 @@
+{
+  "name": "versalo-shopify",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node prepare.mjs && astro dev",
+    "build": "node prepare.mjs && astro build",
+    "preview": "astro preview",
+    "test": "node qa.cjs"
+  },
+  "dependencies": { "astro": "^5.16.6" },
+  "devDependencies": { "playwright": "^1.55.1" }
+}

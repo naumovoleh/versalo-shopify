@@ -1,0 +1,58 @@
+---
+import Preview from './Preview.astro';
+import Benefits from './Benefits.astro';
+import Signup from './Signup.astro';
+import css from './style.css?raw';
+import script from './app.js?raw';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Versalo | Translate your Shopify store into 30 languages</title>
+<meta name="description" content="Translate your Shopify storefront in one click. Preview a product in five languages and get all 30 with Versalo Starter for $19/month."/>
+<link rel="canonical" href={Astro.site?.href}/>
+<meta property="og:title" content="Sell in 30 languages by Friday | Versalo"/>
+<meta property="og:description" content="One-click Shopify store translation. See a sample storefront in your customers’ language."/>
+<meta property="og:image" content={new URL("og.png", Astro.site).href}/>
+<meta property="og:type" content="website"/>
+<link rel="icon" href="./v.svg"/>
+<style is:inline set:html={css}></style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+<a class="logo" href="#top"><img src="./v.svg" width="36" height="36" alt=""/>Versalo</a>
+<nav><a href="#demo">Live demo</a><a href="#benefits">Benefits</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<a class="btn dark" href="#signup">Get started <span>↗</span></a>
+</header>
+<main id="main">
+<div class="wrap hero">
+<section>
+<div class="badge"><svg width="20" height="22" viewBox="0 0 20 22" aria-hidden="true"><path d="M2 6L16 3L19 20L1 21Z" fill="#80b443"/><path d="M14 4L16 3L19 20L14 21" fill="#538529"/><path d="M5 6Q8 -4 11 5M7 5Q11 -4 13 4" fill="none" stroke="#689836"/><path d="M11 9C5 7 6 12 8 12S10 18 5 16" stroke="white" stroke-width="2" fill="none"/></svg>Built for Shopify stores</div>
+<h1>Sell in 30 languages <em>by Friday</em></h1>
+<p>Translate your Shopify store in one click. Let shoppers explore products, compare details and add to cart in their own language.</p>
+<div class="actions"><a class="btn primary" href="#signup">Translate my store <span>→</span></a>
+<a class="try" href="#demo">Try live demo ↓</a></div>
+<div class="note">Starter · $19/month <i></i> All 30 languages included</div>
+</section>
+<Preview />
+</div>
+<section class="wrap languages" aria-label="Supported languages">
+  <strong>Speak your customers’ language</strong>
+  <div>English · Français · Deutsch · Español · Italiano · Português · 日本語 · 한국어 · <b>+22 more</b></div>
+</section>
+<Benefits />
+<Signup />
+<section class="wrap" id="faq"><h2>Questions before you go global?</h2>
+<details><summary>How does Versalo work?</summary><p>One click translates your Shopify storefront, including product names, descriptions and navigation.</p></details>
+<details><summary>Do I need coding experience?</summary><p>No. You can start the translation without editing your theme code.</p></details>
+<details><summary>Are all 30 languages included in Starter?</summary><p>Yes. The $19 monthly price covers all 30 languages for one Shopify store. The number you can publish at once depends on your Shopify plan.</p></details>
+<details><summary>Can I see a translation before signing up?</summary><p>Yes. In the <a href="#demo">live demo</a>, select a language to see how the product name, label and cart button change.</p></details>
+<details><summary>Do I need to translate each product myself?</summary><p>No. Versalo translates your Shopify catalog in one click, including product titles and descriptions.</p></details>
+</section></main>
+<a class="btn dark sticky" href="#signup" hidden>Get started · $19/month →</a>
+<footer class="wrap"><a class="logo" href="#top"><img src="./v.svg" width="30" height="30" alt=""/>Versalo</a><a href="#signup">Get started →</a></footer>
+<script is:inline set:html={script}></script>
+</body></html>
