@@ -129,6 +129,7 @@ input::placeholder{color:#71716e}
  .languages{padding:26px 0}
 }
 @media(min-width:781px){
+ .hero .try{display:none}
  .sticky{display:none}
  h1{margin-inline:0}
  .actions{justify-content:flex-start}

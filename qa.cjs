@@ -7,7 +7,7 @@ const canonical = 'https://naumovoleh.github.io/versalo-shopify/';
 (async () => {
   const browser = await chromium.launch({channel:'chrome',headless:true});
   try {
-    for (const width of [320,390,768,1440]) {
+    for (const width of [320,390,768,780,781,1366,1440]) {
       const page = await browser.newPage({viewport:{width,height:844}});
       page.setDefaultTimeout(3500);
       const errors = [];
@@ -35,7 +35,9 @@ const canonical = 'https://naumovoleh.github.io/versalo-shopify/';
       await page.keyboard.press('Tab');
       assert(await page.locator('.skip:focus-visible').count());
       await page.keyboard.press('Enter');
-      await page.click('.try');
+      assert.equal(await page.isVisible('.try'), width <= 780);
+      if (width <= 780) await page.click('.try');
+      else await page.focus('.hero .primary');
       await page.keyboard.press('Tab');
       assert(await page.locator('.switch button:focus-visible').count());
       for (const [index,label] of ['Add to cart','Ajouter au panier','Añadir al carrito','In den Warenkorb','Aggiungi al carrello'].entries()) {
